@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { FontAwesome } from '@expo/vector-icons';
 import { DFCard } from '../common/DFCard';
@@ -17,11 +17,7 @@ export const StatsSection = ({ stats }: { stats: DashboardStat[] }) => {
             <SectionHeader
                 title={t('dashboard.summary')}
             />
-            <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.row}
-            >
+            <View style={styles.grid}>
                 {stats.map((stat, index) => (
                     <Animated.View
                         key={stat.id}
@@ -70,7 +66,7 @@ export const StatsSection = ({ stats }: { stats: DashboardStat[] }) => {
                         </DFCard>
                     </Animated.View>
                 ))}
-            </ScrollView>
+            </View>
         </View>
     );
 };
@@ -79,13 +75,13 @@ const styles = StyleSheet.create({
     container: {
         marginTop: 14
     },
-    row: {
+    grid: {
         flexDirection: 'row',
-        gap: 10,
-        paddingBottom: 10
+        flexWrap: 'wrap',
+        gap: 12,
     },
     cardContainer: {
-        width: 160,
+        width: '47.5%',
     },
     statCard: {
         flex: 1, // Llena el alto de la fila: todas las cards iguales

@@ -56,12 +56,12 @@ export const useDashboardData = () => {
         loadDashboardData();
     }, [loadDashboardData]);
 
+    // deltas.* es % vs período anterior (null sin datos previos)
+    const trend = (delta: number | null | undefined, suffix = '%') =>
+        delta == null ? undefined : `${delta > 0 ? '+' : ''}${delta}${suffix}`;
+
     const kpis = useMemo((): DashboardStat[] => {
         if (!rawKpis) return [];
-
-        // deltas.* es % vs período anterior (null sin datos previos); attendanceRate es diferencia en puntos
-        const trend = (delta: number | null | undefined, suffix = '%') =>
-            delta == null ? undefined : `${delta > 0 ? '+' : ''}${delta}${suffix}`;
 
         return [
             {
@@ -76,24 +76,44 @@ export const useDashboardData = () => {
             },
             {
                 id: 2,
-                label: t('dashboard.stats.revenue'),
-                value: `$${rawKpis.monthlyRevenue}`,
-                icon: 'money',
-                color: theme.colors.success,
-                trend: trend(rawKpis.deltas?.monthlyRevenue),
-                isPositive: (rawKpis.deltas?.monthlyRevenue ?? 0) >= 0,
-                sub: t('dashboard.stats.vs_prev'),
-            },
-            {
-                id: 3,
                 label: t('dashboard.stats.today_classes'),
                 value: `${rawKpis.todayClasses}`,
                 icon: 'calendar',
-                color: theme.colors.warning,
+                color: theme.colors.gold,
                 sub: t('dashboard.stats.in_progress', { count: rawKpis.classesInProgress ?? 0 }),
+            },
+            {
+                id: 3,
+                label: t('dashboard.stats.attendance'),
+                value: `${rawKpis.attendanceRate}%`,
+                icon: 'check-circle',
+                color: theme.colors.primaryLight,
+                trend: trend(rawKpis.deltas?.attendanceRate, ' pts'),
+                isPositive: (rawKpis.deltas?.attendanceRate ?? 0) >= 0,
+                sub: t('dashboard.stats.vs_prev'),
+            },
+            {
+                id: 4,
+                label: t('dashboard.stats.pending_payments'),
+                value: `${rawKpis.pendingPayments}`,
+                icon: 'file-text-o',
+                color: theme.colors.error,
+                trend: trend(rawKpis.deltas?.pendingPayments),
+                // menos pagos pendientes es una mejora, por eso la comparación va invertida
+                isPositive: (rawKpis.deltas?.pendingPayments ?? 0) <= 0,
+                sub: t('dashboard.stats.vs_prev'),
             },
         ];
     }, [rawKpis, t, theme.colors]);
+
+    const revenue = useMemo(() => {
+        if (!rawKpis) return null;
+        return {
+            amount: `$${rawKpis.monthlyRevenue}`,
+            trend: trend(rawKpis.deltas?.monthlyRevenue),
+            isPositive: (rawKpis.deltas?.monthlyRevenue ?? 0) >= 0,
+        };
+    }, [rawKpis]);
 
     const usersAtRisk = useMemo(() => {
         if (!usersRisk) return [];
@@ -102,6 +122,7 @@ export const useDashboardData = () => {
 
     return {
         kpis,
+        revenue,
         usersAtRisk,
         nextClass,
         loading,

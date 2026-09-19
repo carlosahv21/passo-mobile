@@ -89,8 +89,8 @@ export const AttentionSection = ({ users = [], onCollapse }: { users: AtRiskUser
                                         {user.avatar ? (
                                             <Image source={{ uri: user.avatar }} style={styles.avatar} />
                                         ) : (
-                                            <View style={[styles.initialsCircle, { backgroundColor: '#F1F5F9' }]}>
-                                                <Text style={styles.initialsText}>
+                                            <View style={[styles.initialsCircle, { backgroundColor: theme.colors.primarySoft }]}>
+                                                <Text style={[styles.initialsText, { color: theme.colors.primary }]}>
                                                     {user.first_name.split(' ').map(n => n[0]).join('')}
                                                 </Text>
                                             </View>
@@ -101,7 +101,7 @@ export const AttentionSection = ({ users = [], onCollapse }: { users: AtRiskUser
                                         <Text style={[styles.userName, { color: theme.colors.textPrimary }]}>
                                             {user.first_name + ' ' + user.last_name}
                                         </Text>
-                                        <Text style={styles.statusText}>
+                                        <Text style={[styles.statusText, { color: theme.colors.textSecondary }]}>
                                             {t('dashboard.attention.inactive_days', { days: user.days_since_attendance || 0 })}
                                         </Text>
                                     </View>
@@ -167,10 +167,10 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
     },
-    initialsText: { fontSize: 14, fontWeight: '500', color: '#64748B' },
+    initialsText: { fontSize: 14, fontWeight: '500' },
     infoContainer: { flex: 1 },
     userName: { fontSize: 16, fontWeight: '500' },
-    statusText: { fontSize: 13, color: '#94A3B8', marginTop: 2 },
+    statusText: { fontSize: 13, marginTop: 2 },
     waButton: { padding: 4 },
     emptyState: { paddingVertical: 10, alignItems: 'center' },
     viewMoreButton: {
