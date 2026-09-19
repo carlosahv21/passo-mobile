@@ -6,44 +6,25 @@ import {
   Dimensions,
   ImageSourcePropType,
 } from 'react-native';
-import Swiper from 'react-native-swiper';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../../contexts/ThemeContext';
 
 const { width, height } = Dimensions.get('window');
 
 interface ImageSliderProps {
-  images: ImageSourcePropType[];
+  image: ImageSourcePropType;
   height?: number;
 }
 
 export const ImageSlider: React.FC<ImageSliderProps> = ({
-  images,
+  image,
   height: sliderHeight = height * 0.4,
 }) => {
   const { theme } = useTheme();
 
   return (
     <View style={[styles.container, { height: sliderHeight }]}>
-      <Swiper
-        autoplay
-        autoplayTimeout={4}
-        loop
-        showsPagination
-        dotColor="rgba(255, 255, 255, 0.4)"
-        activeDotColor={theme.colors.primary}
-        paginationStyle={styles.pagination}
-      >
-        {images.map((image, index) => (
-          <View key={index} style={styles.slide}>
-            <Image
-              source={image}
-              style={styles.image}
-              resizeMode="cover"
-            />
-          </View>
-        ))}
-      </Swiper>
+      <Image source={image} style={styles.image} resizeMode="cover" />
 
       {/* Gradient overlay for smooth transition to form */}
       <LinearGradient
@@ -60,11 +41,6 @@ const styles = StyleSheet.create({
     width: width,
     position: 'relative',
   },
-  slide: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
   image: {
     width: width,
     height: '100%',
@@ -75,8 +51,5 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     height: 100,
-  },
-  pagination: {
-    bottom: 20,
   },
 });

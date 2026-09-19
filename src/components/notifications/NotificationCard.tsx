@@ -91,7 +91,7 @@ export const NotificationCard: React.FC<NotificationCardProps> = ({
     };
 
     const categoryColor = getCategoryColor(notification.category);
-    const backgroundColor = theme.mode === 'dark' ? '#1E1E1E' : '#FFFFFF';
+    const backgroundColor = theme.colors.surface;
 
     return (
         <Swipeable

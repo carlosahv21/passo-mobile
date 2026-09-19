@@ -20,15 +20,10 @@ import { ImageSlider } from '../../components/auth/ImageSlider';
 import { validation } from '../../utils/validation';
 import { useTranslation } from 'react-i18next';
 
-// Import dancer images
-const dancerImages = [
-  require('../../assets/images/dancers/dancer1.png'),
-  require('../../assets/images/dancers/dancer2.png'),
-  require('../../assets/images/dancers/dancer3.png'),
-];
+const loginImage = require('../../assets/images/dancers/dancer1.png');
 
 export const LoginScreen: React.FC = () => {
-  const { theme, themeMode } = useTheme();
+  const { theme } = useTheme();
   const { login } = useAuth();
   const { t } = useTranslation();
 
@@ -83,7 +78,7 @@ export const LoginScreen: React.FC = () => {
       style={[styles.container, { backgroundColor: theme.colors.background }]}
       edges={['top']}
     >
-      <StatusBar style={themeMode === 'dark' ? 'light' : 'dark'} />
+      <StatusBar style="light" />
 
       <KeyboardAvoidingView
         // 'padding' suele ser el único que no rompe la web
@@ -95,7 +90,7 @@ export const LoginScreen: React.FC = () => {
           showsVerticalScrollIndicator={false}
           bounces={false}
         >
-          <ImageSlider images={dancerImages} />
+          <ImageSlider image={loginImage} />
 
           <View
             style={[

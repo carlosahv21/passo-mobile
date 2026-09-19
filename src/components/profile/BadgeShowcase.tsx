@@ -8,14 +8,17 @@ import { SectionHeader } from '../common/SectionHeader';
 
 interface BadgeShowcaseProps {
     badges: Badge[];
+    title?: string;
+    actionText?: string;
+    onActionPress?: () => void;
 }
 
-export const BadgeShowcase: React.FC<BadgeShowcaseProps> = ({ badges }) => {
+export const BadgeShowcase: React.FC<BadgeShowcaseProps> = ({ badges, title, actionText, onActionPress }) => {
     const { t } = useTranslation();
 
     return (
         <View style={styles.container}>
-            <SectionHeader title={t('profile.achievements')} />
+            <SectionHeader title={title ?? t('profile.achievements')} actionText={actionText} onActionPress={onActionPress} />
             <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}

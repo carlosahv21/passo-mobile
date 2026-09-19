@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Switch } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { FontAwesome } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useNavigation } from '@react-navigation/native';
@@ -48,7 +48,7 @@ const SettingsGroup: React.FC<{ title: string; children: React.ReactNode }> = ({
 };
 
 export const ConfigList = () => {
-    const { theme, themeMode, toggleTheme } = useTheme();
+    const { theme } = useTheme();
     const { subscription } = useAuth();
     const { t } = useTranslation();
     const navigation = useNavigation<any>();
@@ -89,18 +89,6 @@ export const ConfigList = () => {
 
             {/* Apariencia */}
             <SettingsGroup title={t('profile.sections.appearance')}>
-                <SettingsRow
-                    icon={themeMode === 'dark' ? 'moon-o' : 'sun-o'}
-                    iconColor={theme.colors.primaryLight}
-                    label={themeMode === 'dark' ? t('profile.options.theme_mode_dark') : t('profile.options.theme_mode_light')}
-                    right={
-                        <Switch
-                            value={themeMode === 'dark'}
-                            onValueChange={toggleTheme}
-                            trackColor={{ false: theme.colors.border, true: theme.colors.primary }}
-                        />
-                    }
-                />
                 <SettingsRow
                     icon="globe"
                     iconColor={theme.colors.success}

@@ -79,7 +79,7 @@ export const GlobalSearchScreen: React.FC<GlobalSearchProps> = ({ onSelectItem }
                         entering={FadeInUp.delay(index * 50)}
                     >
                         <TouchableOpacity
-                            style={[styles.resultCard, { backgroundColor: theme.colors.surface }]}
+                            style={[styles.resultCard, { backgroundColor: theme.colors.surface, shadowColor: theme.colors.primary }]}
                             onPress={() => handleNavigation(item, type, title)}
                         >
                             {renderAvatar(item, type, title)}
@@ -236,8 +236,6 @@ const styles = StyleSheet.create({
         padding: 12,
         borderRadius: 16,
         marginBottom: 10,
-        // Sombras suaves Electric Blue
-        shadowColor: '#0c73dc',
         shadowOpacity: 0.08,
         shadowRadius: 10,
         elevation: 3

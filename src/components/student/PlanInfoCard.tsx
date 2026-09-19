@@ -148,7 +148,7 @@ export const PlanInfoCard: React.FC<PlanInfoCardProps> = ({
 
 const styles = StyleSheet.create({
     card: {
-        marginTop: 20,
+        marginTop: 14,
     },
     header: {
         flexDirection: 'row',

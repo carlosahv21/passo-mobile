@@ -30,7 +30,7 @@ export const SessionDetailsCard: React.FC<SessionDetailsCardProps> = ({
             />
 
             <View style={styles.itemRow}>
-                <View style={[styles.iconBox, { backgroundColor: theme.mode === 'light' ? '#F1F5F9' : '#1E293B' }]}>
+                <View style={[styles.iconBox, { backgroundColor: theme.colors.primarySoft }]}>
                     <FontAwesome name="clock-o" size={18} color={theme.colors.primary} />
                 </View>
                 <View style={styles.itemText}>
@@ -40,7 +40,7 @@ export const SessionDetailsCard: React.FC<SessionDetailsCardProps> = ({
             </View>
 
             <View style={styles.itemRow}>
-                <View style={[styles.iconBox, { backgroundColor: theme.mode === 'light' ? '#F5F3FF' : '#1E293B' }]}>
+                <View style={[styles.iconBox, { backgroundColor: theme.colors.background }]}>
                     <FontAwesome name="building-o" size={18} color="#8B5CF6" />
                 </View>
                 <View style={styles.itemText}>

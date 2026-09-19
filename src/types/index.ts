@@ -148,6 +148,7 @@ export interface ThemeColors {
     error: string;
     success: string;
     warning: string;
+    gold: string;
 }
 
 export type NotificationRoleTarget = 'ADMIN' | 'STUDENT' | 'TEACHER' | 'RECEPTIONIST' | 'ALL';
