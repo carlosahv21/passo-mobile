@@ -11,6 +11,7 @@ export interface AchievementCatalogItem {
     earned: boolean;
     unlocked_at: string | null;
     progress: number | null;
+    target: number;
 }
 
 export const achievementsService = {

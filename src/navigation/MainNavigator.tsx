@@ -25,6 +25,11 @@ import { HelpCenterScreen } from '../screens/profile/HelpCenterScreen';
 import { TermsScreen } from '../screens/profile/TermsScreen';
 import { MyQrScreen } from '../screens/attendance/MyQrScreen';
 import { QrScanScreen } from '../screens/attendance/QrScanScreen';
+import { ProgressHubScreen } from '../screens/progress/ProgressHubScreen';
+import { AchievementsScreen } from '../screens/progress/AchievementsScreen';
+import { ChallengesScreen } from '../screens/progress/ChallengesScreen';
+import { ConnectionsScreen } from '../screens/progress/ConnectionsScreen';
+import { RewardsScreen } from '../screens/progress/RewardsScreen';
 import { DanceClass } from '../types';
 
 const Stack = createNativeStackNavigator();
@@ -44,6 +49,10 @@ export const MainNavigator = () => {
       <Stack.Screen name="Terms" component={TermsScreen} />
       <Stack.Screen name="MyQr" component={MyQrScreen} />
       <Stack.Screen name="QrScan" component={QrScanScreen} />
+      <Stack.Screen name="Achievements" component={AchievementsScreen} />
+      <Stack.Screen name="Challenges" component={ChallengesScreen} />
+      <Stack.Screen name="Connections" component={ConnectionsScreen} />
+      <Stack.Screen name="Rewards" component={RewardsScreen} />
     </Stack.Navigator>
   );
 };
@@ -68,13 +77,15 @@ const TabNavigator = ({ navigation }: { navigation: NavigationProp<any> }) => {
       ? { icon: 'qrcode', action: () => navigation.navigate('MyQr') }
       : { icon: 'search', action: () => navigation.navigate('GlobalSearch') };
 
-  // Mitades del tab bar, con el FAB central entre ambas
+  // Mitades del tab bar (izq/der del FAB central). Se mantienen simétricas (2 y 2).
+  // Alumno: se añade "Progreso" (hub de logros/retos/etc); la agenda sigue como tab.
   const leftTabs = [
     { key: 'home', title: t('dashboard.tabs.home'), icon: 'home' },
     { key: 'agenda', title: t('dashboard.tabs.agenda'), icon: 'calendar' },
   ];
   const rightTabs = [
     ...(isStaff ? [{ key: 'classes', title: t('dashboard.tabs.attendance'), icon: 'calendar-check-o' }] : []),
+    ...(isStudent ? [{ key: 'progreso', title: t('dashboard.tabs.progress'), icon: 'star' }] : []),
     { key: 'profile', title: t('dashboard.tabs.profile'), icon: 'user' },
   ];
 
@@ -96,6 +107,7 @@ const TabNavigator = ({ navigation }: { navigation: NavigationProp<any> }) => {
         ) : (
           <ClassesScreen onSelectClass={(clase) => setSelectedClass(clase)} />
         );
+      case 'progreso': return <ProgressHubScreen />;
       case 'profile': return <ProfileScreen />;
       default: return <DashboardScreen />;
     }
@@ -103,7 +115,7 @@ const TabNavigator = ({ navigation }: { navigation: NavigationProp<any> }) => {
 
   const renderTab = (tab: { key: string; title: string; icon: string }) => {
     const isActive = activeTab === tab.key;
-    const color = isActive ? theme.colors.primary : '#94A3B8';
+    const color = isActive ? theme.colors.primary : theme.colors.textSecondary;
     return (
       <TouchableOpacity
         key={tab.key}
@@ -135,13 +147,15 @@ const TabNavigator = ({ navigation }: { navigation: NavigationProp<any> }) => {
       ]}>
         {leftTabs.map(renderTab)}
 
-        <TouchableOpacity
-          onPress={fab.action}
-          activeOpacity={0.85}
-          style={[styles.fab, { backgroundColor: theme.colors.primary, shadowColor: theme.colors.primary }]}
-        >
-          <FontAwesome name={fab.icon as any} size={22} color="#fff" />
-        </TouchableOpacity>
+        <View style={styles.fabSlot}>
+          <TouchableOpacity
+            onPress={fab.action}
+            activeOpacity={0.85}
+            style={[styles.fab, { backgroundColor: theme.colors.primary, shadowColor: theme.colors.primary }]}
+          >
+            <FontAwesome name={fab.icon as any} size={22} color="#fff" />
+          </TouchableOpacity>
+        </View>
 
         {rightTabs.map(renderTab)}
       </View>
@@ -154,14 +168,18 @@ const styles = StyleSheet.create({
   tabBar: {
     flexDirection: 'row',
     borderTopWidth: 1,
-    borderTopColor: '#F1F5F9', // Línea divisoria muy sutil
     alignItems: 'center',
     justifyContent: 'space-around',
   },
   tabItem: {
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     padding: 12,
+  },
+  fabSlot: {
+    flex: 1,
+    alignItems: 'center',
   },
   tabTitle: {
     fontSize: 12, // Texto pequeño como en el diseño
