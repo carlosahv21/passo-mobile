@@ -1,5 +1,5 @@
 import { ThemeMode, ThemeColors } from '../types';
-import { lightColors, darkColors } from './colors';
+import { darkColors } from './colors';
 import { typography } from './typography';
 
 export interface Theme {
@@ -26,11 +26,9 @@ export interface Theme {
 }
 
 export const getTheme = (mode: ThemeMode): Theme => {
-    const colors = mode === 'light' ? lightColors : darkColors;
-
     return {
         mode,
-        colors,
+        colors: darkColors,
         typography,
         spacing: {
             xs: 4,
