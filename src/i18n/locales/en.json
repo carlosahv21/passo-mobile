@@ -16,8 +16,10 @@
         "students": "Students",
         "clear": "Clear",
         "coming_soon": "Coming soon",
+        "qr_label": "View QR",
         "students_singular": "Student",
-        "teachers_singular": "Teacher"
+        "teachers_singular": "Teacher",
+        "cancel": "Cancel"
     },
     "login": {
         "welcome": "Welcome to Passo",
@@ -58,15 +60,28 @@
             "students": "Students",
             "revenue": "Revenue",
             "today_classes": "Today's classes",
-            "attendance": "Attendance",
+            "attendance": "Avg. attendance",
+            "pending_payments": "Pending payments",
             "in_progress": "{{count}} in progress",
+            "vs_prev": "vs last month"
+        },
+        "shortcuts": {
+            "title": "Shortcuts",
+            "attendance": "Take attendance",
+            "payment": "Log payment",
+            "students": "Students",
+            "reports": "Reports"
+        },
+        "revenue": {
+            "title": "Monthly revenue",
             "vs_prev": "vs last month"
         },
         "tabs": {
             "home": "Home",
             "attendance": "Attendance",
             "profile": "Profile",
-            "agenda": "Schedule"
+            "agenda": "Schedule",
+            "progress": "Progress"
         },
         "attendance": {
             "title": "Attendance Control",
@@ -106,7 +121,7 @@
         "greeting": "Hello, {{name}}!",
         "subtitle": "Dance, learn and enjoy every step.",
         "next_awaits": "Your next class awaits 🕺",
-        "summary": "Summary"
+        "summary": "Quick summary"
     },
     "profile": {
         "edit_profile": "Edit Profile",
@@ -170,7 +185,9 @@
     "agenda": {
         "title": "Schedule",
         "classes": "Classes",
-        "pick_another_day": "Try another day"
+        "pick_another_day": "Try another day",
+        "today": "Today's classes",
+        "view_all": "View agenda"
     },
     "class_resume": {
         "last_attendees": "Recent attendees",
@@ -312,5 +329,92 @@
         "scan_another": "Scan another",
         "no_classes_today": "No classes today",
         "marked_success": "Attendance registered"
+    },
+    "progress": {
+        "title": "My progress",
+        "points_balance": "Your points",
+        "level": "Level {{level}}",
+        "streak": {
+            "title": "Current streak",
+            "days": "{{count}} days",
+            "subtitle": "Keep it up, you're doing great!"
+        },
+        "week": {
+            "title": "My classes this week",
+            "view_calendar": "View calendar"
+        },
+        "achievements_row": {
+            "title": "Achievements",
+            "view_all": "View all",
+            "empty": "No achievements yet"
+        },
+        "ring": {
+            "title": "Your progress",
+            "period": "This month",
+            "classes_completed": "{{used}} classes completed of {{total}} scheduled"
+        },
+        "cards": {
+            "achievements": "Achievements",
+            "challenges": "Challenges",
+            "connections": "Connections",
+            "rewards": "Rewards"
+        }
+    },
+    "achievements": {
+        "title": "Achievements",
+        "empty": "No achievements yet",
+        "earned": "Unlocked"
+    },
+    "challenges": {
+        "title": "Challenges",
+        "mine": "My challenges",
+        "available": "Available",
+        "no_mine": "You're not in any challenge",
+        "no_available": "No challenges available",
+        "join": "Join",
+        "leave": "Leave",
+        "joined": "Joined the challenge",
+        "status": {
+            "active": "Active",
+            "completed": "Completed"
+        }
+    },
+    "connections": {
+        "title": "Connections",
+        "tabs": {
+            "accepted": "Friends",
+            "pending": "Pending",
+            "search": "Search"
+        },
+        "no_accepted": "No connections yet",
+        "no_pending": "No pending requests",
+        "search_placeholder": "Search students...",
+        "search_hint": "Type to search students",
+        "incoming": "Sent you a request",
+        "outgoing": "Request sent",
+        "add": "Add",
+        "request_sent": "Request sent",
+        "shared": "{{classes}} shared classes"
+    },
+    "rewards": {
+        "title": "Rewards",
+        "points": "points",
+        "catalog": "Catalog",
+        "history": "My redemptions",
+        "empty": "No rewards",
+        "redeem": "Redeem",
+        "redeemed": "Redeemed!",
+        "redeem_error": "Could not redeem",
+        "out_of_stock": "Out of stock",
+        "confirm": "Redeem for {{cost}} points?",
+        "status": {
+            "pending": "Pending",
+            "fulfilled": "Delivered",
+            "canceled": "Canceled"
+        }
+    },
+    "plan": {
+        "noPlanTitle": "Plan",
+        "noPlanMessage": "You don't have a plan assigned yet. Visit the front desk to activate yours and enjoy all the benefits of Passo."
     }
 }

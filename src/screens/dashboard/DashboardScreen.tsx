@@ -8,7 +8,10 @@ import { DashboardHeader } from '../../components/dashboard/DashboardHeader';
 import { NextClassBanner } from '../../components/dashboard/NextClassBanner';
 import { AttentionSection } from '../../components/dashboard/AttentionSection';
 import { StatsSection } from '../../components/common/StatsSection';
+import { ShortcutsSection } from '../../components/dashboard/ShortcutsSection';
+import { RevenueCard } from '../../components/dashboard/RevenueCard';
 import { PlanInfoCard } from '../../components/student/PlanInfoCard';
+import { NoPlanCard } from '../../components/student/NoPlanCard';
 
 // Hooks
 import { useDashboardData } from '../../hooks/useDashboardData';
@@ -20,6 +23,7 @@ export const DashboardScreen = () => {
 
     const {
         kpis,
+        revenue,
         usersAtRisk,
         nextClass,
         refreshing,
@@ -57,23 +61,25 @@ export const DashboardScreen = () => {
             <NextClassBanner nextClass={nextClass} />
 
             {isStudent ? (
-                user?.plan && (
-                    <View style={{ paddingHorizontal: 16 }}>
-                        <PlanInfoCard
-                            planName={user.plan.name}
-                            description={user.plan.description}
-                            price={formatCurrency(user.plan.price)}
-                            status={user.plan.status.toUpperCase() as any}
-                            usedClasses={user.plan.classes_used}
-                            totalClasses={user.plan.max_classes}
-                            startDate={formatDate(user.plan.start_date)}
-                            endDate={formatDate(user.plan.end_date)}
-                        />
-                    </View>
+                !user?.plan ? (
+                    <NoPlanCard />
+                ) : (
+                    <PlanInfoCard
+                        planName={user.plan.name}
+                        description={user.plan.description}
+                        price={formatCurrency(user.plan.price)}
+                        status={user.plan.status.toUpperCase() as any}
+                        usedClasses={user.plan.classes_used}
+                        totalClasses={user.plan.max_classes}
+                        startDate={formatDate(user.plan.start_date)}
+                        endDate={formatDate(user.plan.end_date)}
+                    />
                 )
             ) : (
                 <>
+                    {revenue && <RevenueCard {...revenue} />}
                     <StatsSection stats={kpis} />
+                    <ShortcutsSection />
                     <View onLayout={(event) => setAttentionSectionY(event.nativeEvent.layout.y)}>
                         <AttentionSection
                             users={usersAtRisk}

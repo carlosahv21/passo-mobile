@@ -15,8 +15,10 @@
         "students": "Estudiantes",
         "clear": "Limpiar",
         "coming_soon": "Próximamente",
+        "qr_label": "Ver QR",
         "students_singular": "Estudiante",
-        "teachers_singular": "Profesor"
+        "teachers_singular": "Profesor",
+        "cancel": "Cancelar"
     },
     "login": {
         "welcome": "Bienvenido a Passo",
@@ -58,15 +60,28 @@
             "students": "Estudiantes",
             "revenue": "Ingresos",
             "today_classes": "Clases de hoy",
-            "attendance": "Asistencia",
+            "attendance": "Asistencia promedio",
+            "pending_payments": "Pagos pendientes",
             "in_progress": "{{count}} en curso",
+            "vs_prev": "vs mes anterior"
+        },
+        "shortcuts": {
+            "title": "Atajos",
+            "attendance": "Registrar asistencia",
+            "payment": "Registrar pago",
+            "students": "Alumnos",
+            "reports": "Reportes"
+        },
+        "revenue": {
+            "title": "Ingresos del mes",
             "vs_prev": "vs mes anterior"
         },
         "tabs": {
             "home": "Inicio",
             "attendance": "Asistencia",
             "profile": "Perfil",
-            "agenda": "Agenda"
+            "agenda": "Agenda",
+            "progress": "Progreso"
         },
         "attendance": {
             "title": "Control de Asistencia",
@@ -106,7 +121,7 @@
         "greeting": "¡Hola, {{name}}!",
         "subtitle": "Baila, aprende y disfruta cada paso.",
         "next_awaits": "Tu próxima clase te espera 🕺",
-        "summary": "Resumen"
+        "summary": "Resumen rápido"
     },
     "profile": {
         "edit_profile": "Editar Perfil",
@@ -178,7 +193,9 @@
     "agenda": {
         "title": "Agenda",
         "classes": "Clases",
-        "pick_another_day": "Prueba con otro día"
+        "pick_another_day": "Prueba con otro día",
+        "today": "Clases de hoy",
+        "view_all": "Ver agenda"
     },
     "class_resume": {
         "last_attendees": "Últimas asistencias",
@@ -320,5 +337,92 @@
         "scan_another": "Escanear otro",
         "no_classes_today": "No hay clases hoy",
         "marked_success": "Asistencia registrada"
+    },
+    "progress": {
+        "title": "Mi progreso",
+        "points_balance": "Tus puntos",
+        "level": "Nivel {{level}}",
+        "streak": {
+            "title": "Racha actual",
+            "days": "{{count}} días",
+            "subtitle": "¡Sigue así, vas increíble!"
+        },
+        "week": {
+            "title": "Mis clases esta semana",
+            "view_calendar": "Ver calendario"
+        },
+        "achievements_row": {
+            "title": "Logros",
+            "view_all": "Ver todos",
+            "empty": "Aún no tienes logros"
+        },
+        "ring": {
+            "title": "Tu progreso",
+            "period": "Este mes",
+            "classes_completed": "{{used}} clases completadas de {{total}} programadas"
+        },
+        "cards": {
+            "achievements": "Logros",
+            "challenges": "Retos",
+            "connections": "Conexiones",
+            "rewards": "Recompensas"
+        }
+    },
+    "achievements": {
+        "title": "Logros",
+        "empty": "Aún no hay logros",
+        "earned": "Desbloqueado"
+    },
+    "challenges": {
+        "title": "Retos",
+        "mine": "Mis retos",
+        "available": "Disponibles",
+        "no_mine": "No estás en ningún reto",
+        "no_available": "No hay retos disponibles",
+        "join": "Unirme",
+        "leave": "Abandonar",
+        "joined": "Te uniste al reto",
+        "status": {
+            "active": "En curso",
+            "completed": "Completado"
+        }
+    },
+    "connections": {
+        "title": "Conexiones",
+        "tabs": {
+            "accepted": "Amigos",
+            "pending": "Pendientes",
+            "search": "Buscar"
+        },
+        "no_accepted": "Aún no tienes conexiones",
+        "no_pending": "Sin solicitudes pendientes",
+        "search_placeholder": "Buscar alumnos...",
+        "search_hint": "Escribe para buscar alumnos",
+        "incoming": "Te envió una solicitud",
+        "outgoing": "Solicitud enviada",
+        "add": "Agregar",
+        "request_sent": "Solicitud enviada",
+        "shared": "{{classes}} clases juntos"
+    },
+    "rewards": {
+        "title": "Recompensas",
+        "points": "puntos",
+        "catalog": "Catálogo",
+        "history": "Mis canjes",
+        "empty": "No hay recompensas",
+        "redeem": "Canjear",
+        "redeemed": "¡Canjeado!",
+        "redeem_error": "No se pudo canjear",
+        "out_of_stock": "Agotado",
+        "confirm": "¿Canjear por {{cost}} puntos?",
+        "status": {
+            "pending": "Pendiente",
+            "fulfilled": "Entregado",
+            "canceled": "Cancelado"
+        }
+    },
+    "plan": {
+        "noPlanTitle": "Plan",
+        "noPlanMessage": "Aún no tienes un plan asignado. Acércate a recepción para activar el tuyo y disfrutar de todos los beneficios de Passo."
     }
 }
