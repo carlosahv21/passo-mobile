@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import * as Notifications from 'expo-notifications';
+import type * as Notifications from 'expo-notifications';
 import { notificationService } from '../services/notification.service';
 
 /**

@@ -1,16 +1,22 @@
 import { Asset } from 'expo-asset';
-import * as Notifications from 'expo-notifications';
+import { isRunningInExpoGo } from 'expo';
+import type * as NotificationTypes from 'expo-notifications';
 import * as Device from 'expo-device';
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
-// projectId de EAS: getExpoPushTokenAsync lo requiere en SDK 54 o falla.
+// Importar el módulo push en Expo Go Android puede fallar antes del registro.
+const Notifications: typeof NotificationTypes | null = isRunningInExpoGo()
+    ? null
+    : require('expo-notifications');
+
+// projectId de EAS requerido para obtener el token de notificaciones push.
 const PROJECT_ID =
     Constants.expoConfig?.extra?.eas?.projectId ??
     (Constants as any).easConfig?.projectId;
 
 // Configuración corregida para cumplir con la interfaz NotificationBehavior
-Notifications.setNotificationHandler({
+Notifications?.setNotificationHandler({
     handleNotification: async () => ({
         shouldShowAlert: true,
         shouldPlaySound: true,
@@ -21,8 +27,8 @@ Notifications.setNotificationHandler({
 });
 
 // Tipos para los listeners
-export type NotificationListener = (notification: Notifications.Notification) => void;
-export type NotificationResponseListener = (response: Notifications.NotificationResponse) => void;
+export type NotificationListener = (notification: NotificationTypes.Notification) => void;
+export type NotificationResponseListener = (response: NotificationTypes.NotificationResponse) => void;
 
 export const notificationService = {
     /**
@@ -30,6 +36,11 @@ export const notificationService = {
      * @returns Token de Expo Push Notifications o undefined si falla
      */
     registerForPushNotificationsAsync: async (): Promise<string | undefined> => {
+        // Expo Go no admite el registro push; se conserva para las builds nativas.
+        if (!Notifications) {
+            return undefined;
+        }
+
         let token: string | undefined;
 
         if (!Device.isDevice) {
@@ -64,7 +75,7 @@ export const notificationService = {
                 name: 'default',
                 importance: Notifications.AndroidImportance.MAX,
                 vibrationPattern: [0, 250, 250, 250],
-                lightColor: '#0c73dc',
+                lightColor: '#0A84FF',
             });
         }
 
@@ -77,7 +88,7 @@ export const notificationService = {
      * @returns Subscription que debe ser removida cuando ya no se necesite
      */
     addNotificationReceivedListener: (callback: NotificationListener) => {
-        return Notifications.addNotificationReceivedListener(callback);
+        return Notifications?.addNotificationReceivedListener(callback);
     },
 
     /**
@@ -86,7 +97,7 @@ export const notificationService = {
      * @returns Subscription que debe ser removida cuando ya no se necesite
      */
     addNotificationResponseReceivedListener: (callback: NotificationResponseListener) => {
-        return Notifications.addNotificationResponseReceivedListener(callback);
+        return Notifications?.addNotificationResponseReceivedListener(callback);
     },
 
     /**
@@ -101,7 +112,11 @@ export const notificationService = {
         body: string,
         data?: Record<string, any>,
         seconds: number = 2
-    ): Promise<string> => {
+    ): Promise<string | undefined> => {
+        if (!Notifications) {
+            return undefined;
+        }
+
         // Cargar el asset del icono
         const iconAsset = Asset.fromModule(require('../assets/icon.png'));
         await iconAsset.downloadAsync();
@@ -132,20 +147,20 @@ export const notificationService = {
      * Cancela todas las notificaciones programadas
      */
     cancelAllScheduledNotifications: async (): Promise<void> => {
-        await Notifications.cancelAllScheduledNotificationsAsync();
+        await Notifications?.cancelAllScheduledNotificationsAsync();
     },
 
     /**
      * Obtiene todas las notificaciones presentadas
      */
-    getPresentedNotifications: async (): Promise<Notifications.Notification[]> => {
-        return await Notifications.getPresentedNotificationsAsync();
+    getPresentedNotifications: async (): Promise<NotificationTypes.Notification[]> => {
+        return await Notifications?.getPresentedNotificationsAsync() ?? [];
     },
 
     /**
      * Descarta todas las notificaciones presentadas
      */
     dismissAllNotifications: async (): Promise<void> => {
-        await Notifications.dismissAllNotificationsAsync();
+        await Notifications?.dismissAllNotificationsAsync();
     },
 };

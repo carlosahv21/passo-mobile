@@ -114,7 +114,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                     storage.saveUser(user),
                     storage.saveAcademy(academy),
                     storage.saveSessionMeta(meta),
-                    ...(user.theme ? [storage.saveTheme(user.theme)] : []),
                 ]);
 
                 setUser(user);
