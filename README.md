@@ -13,7 +13,7 @@ Aplicación móvil para la plataforma de gestión de academias de baile DanceFlo
 
 ## 📋 Requisitos
 
-- Node.js 16 o superior
+- Node.js 22.13 o superior (recomendado: Node.js 24 LTS)
 - npm o yarn
 - Expo CLI (opcional, está incluido en las dependencias)
 
@@ -27,7 +27,7 @@ npm install
 
 2. Configurar variables de entorno:
     - Copiar `.env.example` a `.env`
-    - Configurar `API_BASE_URL` con tu endpoint de backend
+    - Configurar `EXPO_PUBLIC_API_BASE_URL` con tu endpoint de backend
 
 ## 🏃 Ejecución
 
@@ -37,7 +37,39 @@ npm install
 npm start
 ```
 
-Luego escanea el código QR con la app Expo Go en tu dispositivo móvil.
+Instala Expo Go compatible con SDK 57 en el teléfono y conecta el teléfono y la computadora a la misma red Wi-Fi. La terminal debe mostrar `Using Expo Go`.
+
+- **iPhone:** escanea el QR con la cámara y abre el enlace en Expo Go.
+- **Android:** abre Expo Go y utiliza la opción para escanear el QR.
+
+Si la red impide la conexión, detén el servidor con `Ctrl+C` y ejecuta:
+
+```bash
+npm run tunnel
+```
+
+Espera a que el túnel esté listo y escanea el nuevo QR. Mantén la terminal abierta mientras utilizas la app.
+
+Después de actualizar las dependencias, detén cualquier servidor anterior y ejecuta `npm start -- --clear` para generar un QR con la nueva versión. Si Expo Go indica que el proyecto es incompatible, comprueba que ambos usan SDK 57.
+
+Las notificaciones nativas (push y locales) se omiten en Expo Go; para probarlas utiliza una development build. El listado de notificaciones de la app sigue consultándose al backend.
+
+El túnel expone únicamente el servidor de Expo. Para iniciar sesión y cargar datos, configura `EXPO_PUBLIC_API_BASE_URL` en `.env` con una URL del backend accesible desde el teléfono; el túnel no expone el backend local del puerto 8000.
+
+- **Backend local:** usa `http://<IP_DEL_MAC>:8000/api`, mantén el backend escuchando en la red y conecta el teléfono a la misma Wi-Fi. `localhost` en el teléfono apunta al propio teléfono.
+- **Backend publicado:** usa su URL HTTPS terminada en `/api`. La URL configurada en `eas.json` solo se aplica a esas builds; no configura automáticamente `npm start`.
+
+Después de cambiar `.env`, recarga por completo la app para aplicar la nueva URL.
+
+### Versión de desarrollo instalada
+
+Si tienes una development build de Passo instalada, utiliza su QR específico:
+
+```bash
+npm run start:dev
+```
+
+Las builds de SDK 54 no son compatibles con SDK 57. Antes de volver a compilar una build nativa, migra o regenera los proyectos nativos (`ios/` y `android/`), conservando cualquier personalización, y crea una nueva build. Expo Go no utiliza esos directorios.
 
 ### Plataformas específicas
 

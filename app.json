@@ -5,12 +5,7 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./src/assets/icon.png",
-    "userInterfaceStyle": "automatic",
-    "splash": {
-      "image": "./src/assets/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#0ea5e9"
-    },
+    "userInterfaceStyle": "dark",
     "assetBundlePatterns": [
       "**/*"
     ],
@@ -18,13 +13,16 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.danceflow.mobile",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true
+        }
       }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./src/assets/adaptive-icon.png",
-        "backgroundColor": "#0c73dc"
+        "backgroundColor": "#0A84FF"
       },
       "package": "com.danceflow.mobile"
     },
@@ -38,7 +36,7 @@
         "expo-notifications",
         {
           "icon": "./src/assets/icon.png",
-          "color": "#0c73dc"
+          "color": "#0A84FF"
         }
       ],
       "expo-asset",
@@ -47,6 +45,22 @@
         "expo-camera",
         {
           "cameraPermission": "Permite escanear el código QR de los alumnos para registrar asistencia."
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./src/assets/splash.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#0A0D12"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
         }
       ]
     ],
