@@ -14,8 +14,7 @@ export const authService = {
 
             return response.data;
         } catch (error: any) {
-            if (error.response?.data) throw error.response.data;
-            throw { message: 'Error de conexión', statusCode: 0 };
+            throw error;
         }
     },
 
@@ -27,8 +26,7 @@ export const authService = {
             const response = await api.post('/auth/change-password', { current_password, new_password });
             return response.data;
         } catch (error: any) {
-            if (error.response?.data) throw error.response.data;
-            throw { message: 'Error de conexión', statusCode: 0 };
+            throw error;
         }
     },
 
@@ -40,8 +38,7 @@ export const authService = {
             const response = await api.get('/auth/me');
             return response.data;
         } catch (error: any) {
-            if (error.response?.data) throw error.response.data;
-            throw { message: 'Error de conexión', statusCode: 0 };
+            throw error;
         }
     },
 
@@ -68,7 +65,7 @@ export const authService = {
             return response.data;
         } catch (error: any) {
             if (error.response?.data) {
-                throw error.response.data;
+                throw error;
             }
             throw {
                 message: 'Error al enviar el correo de recuperación.',

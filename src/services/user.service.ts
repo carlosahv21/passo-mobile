@@ -18,7 +18,7 @@ export const userService = {
             const response = await api.get<{ success: boolean; data: UserPlan }>('/user/plan');
             return response.data;
         } catch (error: any) {
-            if (error.response?.data) throw error.response.data;
+            if (error.response?.data) throw error;
             throw { message: 'Error al cargar el plan del usuario', statusCode: 0 };
         }
     },
@@ -31,7 +31,7 @@ export const userService = {
             const response = await api.get(`/users/${id}`);
             return response.data;
         } catch (error: any) {
-            if (error.response?.data) throw error.response.data;
+            if (error.response?.data) throw error;
             throw { message: 'Error al cargar el usuario', statusCode: 0 };
         }
     },
@@ -41,7 +41,7 @@ export const userService = {
             const response = await api.put(`/users/${id}`, data);
             return response.data;
         } catch (error: any) {
-            if (error.response?.data) throw error.response.data;
+            if (error.response?.data) throw error;
             throw { message: 'Error al actualizar el perfil', statusCode: 0 };
         }
     }

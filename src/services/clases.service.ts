@@ -13,7 +13,7 @@ export const classService = {
             const response = await api.get<ClassesResponse>(endpoint);
             return response.data;
         } catch (error: any) {
-            if (error.response?.data) throw error.response.data;
+            if (error.response?.data) throw error;
             throw { message: 'Error al cargar las clases', statusCode: 0 };
         }
     },
@@ -26,7 +26,7 @@ export const classService = {
             const response = await api.get(`registrations?class_id=${classId}&limit=${limit}&order_by=u.first_name&order_direction=asc`);
             return response.data;
         } catch (error: any) {
-            if (error.response?.data) throw error.response.data;
+            if (error.response?.data) throw error;
             throw { message: 'Error al cargar los alumnos inscritos', statusCode: 0 };
         }
     },
@@ -40,7 +40,7 @@ export const classService = {
             const response = await api.get(`attendances?class_id=${classId}&status=present&order_by=attendances.date&order_direction=desc&limit=${limit}`);
             return response.data;
         } catch (error: any) {
-            if (error.response?.data) throw error.response.data;
+            if (error.response?.data) throw error;
             throw { message: 'Error al cargar las asistencias', statusCode: 0 };
         }
     },
@@ -53,7 +53,7 @@ export const classService = {
             const response = await api.get(`attendances?class_id=${classId}&date=${date}&limit=1000`);
             return response.data;
         } catch (error: any) {
-            if (error.response?.data) throw error.response.data;
+            if (error.response?.data) throw error;
             throw { message: 'Error al cargar la asistencia', statusCode: 0 };
         }
     },
@@ -67,7 +67,7 @@ export const classService = {
             const response = await api.post('attendances/bulk', { attendance_records: records });
             return response.data;
         } catch (error: any) {
-            if (error.response?.data) throw error.response.data;
+            if (error.response?.data) throw error;
             throw { message: 'Error al guardar la asistencia', statusCode: 0 };
         }
     },
@@ -83,7 +83,7 @@ export const classService = {
             const response = await api.get<ClassDetailResponse>(`/classes/details/${classId}`);
             return response.data;
         } catch (error: any) {
-            if (error.response?.data) throw error.response.data;
+            if (error.response?.data) throw error;
             throw { message: 'Error al cargar los detalles de la clase', statusCode: 0 };
         }
     },
@@ -96,7 +96,7 @@ export const classService = {
             const response = await api.get<NextClassResponse>('/classes/next');
             return response.data;
         } catch (error: any) {
-            if (error.response?.data) throw error.response.data;
+            if (error.response?.data) throw error;
             return {
                 success: false,
                 message: 'No se encontraron clases',

@@ -28,7 +28,7 @@ export const qrService = {
             const response = await api.get('/users/me/qr-code');
             return response.data.data;
         } catch (error: any) {
-            if (error.response?.data) throw error.response.data;
+            if (error.response?.data) throw error;
             throw { message: 'Error al cargar el QR', statusCode: 0 };
         }
     },
@@ -39,7 +39,7 @@ export const qrService = {
             const response = await api.post('/attendances/qr-scan', { token });
             return response.data.data;
         } catch (error: any) {
-            if (error.response?.data) throw error.response.data;
+            if (error.response?.data) throw error;
             throw { message: 'Error al escanear el QR', statusCode: 0 };
         }
     },
