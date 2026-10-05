@@ -31,6 +31,28 @@ import { ChallengesScreen } from '../screens/progress/ChallengesScreen';
 import { ConnectionsScreen } from '../screens/progress/ConnectionsScreen';
 import { RewardsScreen } from '../screens/progress/RewardsScreen';
 import { DanceClass } from '../types';
+import { canAccessScreen, homeTab, qrTarget, visibleTabs, TabDef, TabKey } from '../config/roles';
+
+/**
+ * Redirige a MainTabs cuando el rol no está autorizado para la pantalla.
+ * Ocultar la entrada no basta: un deep link o un back podrían llegar igual.
+ */
+const withRoleGuard = (name: string, Screen: React.ComponentType<any>) => (props: any) => {
+  const { user } = useAuth();
+  const allowed = canAccessScreen(user?.role, name);
+
+  React.useEffect(() => {
+    if (!allowed) props.navigation.replace('MainTabs');
+  }, [allowed, props.navigation]);
+
+  return allowed ? <Screen {...props} /> : null;
+};
+
+const guarded = new Map<string, React.ComponentType<any>>();
+const guard = (name: string, Screen: React.ComponentType<any>) => {
+  if (!guarded.has(name)) guarded.set(name, withRoleGuard(name, Screen));
+  return guarded.get(name)!;
+};
 
 const Stack = createNativeStackNavigator();
 
@@ -38,21 +60,21 @@ export const MainNavigator = () => {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="MainTabs" component={TabNavigator} />
-      <Stack.Screen name="GlobalSearch" component={GlobalSearchScreen} />
-      <Stack.Screen name="ResumeStudent" component={ResumeStudent} />
-      <Stack.Screen name="ResumenTeacher" component={ResumenTeacher} />
-      <Stack.Screen name="ResumeClass" component={ResumeClass} />
+      <Stack.Screen name="GlobalSearch" component={guard('GlobalSearch', GlobalSearchScreen)} />
+      <Stack.Screen name="ResumeStudent" component={guard('ResumeStudent', ResumeStudent)} />
+      <Stack.Screen name="ResumenTeacher" component={guard('ResumenTeacher', ResumenTeacher)} />
+      <Stack.Screen name="ResumeClass" component={guard('ResumeClass', ResumeClass)} />
       <Stack.Screen name="Notifications" component={NotificationsScreen} />
       <Stack.Screen name="EditProfile" component={EditProfileScreen} />
       <Stack.Screen name="ChangePassword" component={ChangePasswordScreen} />
       <Stack.Screen name="HelpCenter" component={HelpCenterScreen} />
       <Stack.Screen name="Terms" component={TermsScreen} />
-      <Stack.Screen name="MyQr" component={MyQrScreen} />
-      <Stack.Screen name="QrScan" component={QrScanScreen} />
-      <Stack.Screen name="Achievements" component={AchievementsScreen} />
-      <Stack.Screen name="Challenges" component={ChallengesScreen} />
-      <Stack.Screen name="Connections" component={ConnectionsScreen} />
-      <Stack.Screen name="Rewards" component={RewardsScreen} />
+      <Stack.Screen name="MyQr" component={guard('MyQr', MyQrScreen)} />
+      <Stack.Screen name="QrScan" component={guard('QrScan', QrScanScreen)} />
+      <Stack.Screen name="Achievements" component={guard('Achievements', AchievementsScreen)} />
+      <Stack.Screen name="Challenges" component={guard('Challenges', ChallengesScreen)} />
+      <Stack.Screen name="Connections" component={guard('Connections', ConnectionsScreen)} />
+      <Stack.Screen name="Rewards" component={guard('Rewards', RewardsScreen)} />
     </Stack.Navigator>
   );
 };
@@ -62,35 +84,22 @@ const TabNavigator = ({ navigation }: { navigation: NavigationProp<any> }) => {
   const { user } = useAuth();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const [activeTab, setActiveTab] = useState('home');
+  const [activeTab, setActiveTab] = useState<TabKey>('home');
   const [selectedClass, setSelectedClass] = useState<DanceClass | null>(null);
 
-  const isStaff = user?.role === 'admin' || user?.role === 'teacher' || user?.role === 'receptionist';
-  // Escaneo de QR: solo recepción/admin (no teacher ni student)
-  const canScan = user?.role === 'admin' || user?.role === 'receptionist';
-  const isStudent = user?.role === 'student';
+  const role = user?.role;
+  const tabs = visibleTabs(role);
+  // El QR mantiene posición y jerarquía en todos los roles; solo cambia el destino.
+  const qrScreen = qrTarget(role);
+  const mid = Math.ceil(tabs.length / 2);
+  const leftTabs = tabs.slice(0, mid);
+  const rightTabs = tabs.slice(mid);
 
-  // El FAB central se adapta al rol
-  const fab = canScan
-    ? { icon: 'qrcode', action: () => navigation.navigate('QrScan') }
-    : isStudent
-      ? { icon: 'qrcode', action: () => navigation.navigate('MyQr') }
-      : { icon: 'search', action: () => navigation.navigate('GlobalSearch') };
-
-  // Mitades del tab bar (izq/der del FAB central). Se mantienen simétricas (2 y 2).
-  // Alumno: se añade "Progreso" (hub de logros/retos/etc); la agenda sigue como tab.
-  const leftTabs = [
-    { key: 'home', title: t('dashboard.tabs.home'), icon: 'home' },
-    { key: 'agenda', title: t('dashboard.tabs.agenda'), icon: 'calendar' },
-  ];
-  const rightTabs = [
-    ...(isStaff ? [{ key: 'classes', title: t('dashboard.tabs.attendance'), icon: 'calendar-check-o' }] : []),
-    ...(isStudent ? [{ key: 'progreso', title: t('dashboard.tabs.progress'), icon: 'star' }] : []),
-    { key: 'profile', title: t('dashboard.tabs.profile'), icon: 'user' },
-  ];
+  // Si el rol pierde acceso a la tab activa, vuelve a su inicio.
+  const currentTab: TabKey = tabs.some((tab) => tab.key === activeTab) ? activeTab : homeTab(role);
 
   const renderContent = () => {
-    switch (activeTab) {
+    switch (currentTab) {
       case 'home': return <DashboardScreen />;
       case 'agenda':
         return (
@@ -113,8 +122,8 @@ const TabNavigator = ({ navigation }: { navigation: NavigationProp<any> }) => {
     }
   };
 
-  const renderTab = (tab: { key: string; title: string; icon: string }) => {
-    const isActive = activeTab === tab.key;
+  const renderTab = (tab: TabDef) => {
+    const isActive = currentTab === tab.key;
     const color = isActive ? theme.colors.primary : theme.colors.textSecondary;
     return (
       <TouchableOpacity
@@ -124,7 +133,7 @@ const TabNavigator = ({ navigation }: { navigation: NavigationProp<any> }) => {
         activeOpacity={0.8}
       >
         <FontAwesome name={tab.icon as any} size={22} color={color} />
-        <Text style={[styles.tabTitle, { color }]}>{tab.title}</Text>
+        <Text style={[styles.tabTitle, { color }]}>{t(tab.titleKey)}</Text>
       </TouchableOpacity>
     );
   };
@@ -149,11 +158,11 @@ const TabNavigator = ({ navigation }: { navigation: NavigationProp<any> }) => {
 
         <View style={styles.fabSlot}>
           <TouchableOpacity
-            onPress={fab.action}
+            onPress={() => navigation.navigate(qrScreen)}
             activeOpacity={0.85}
             style={[styles.fab, { backgroundColor: theme.colors.primary, shadowColor: theme.colors.primary }]}
           >
-            <FontAwesome name={fab.icon as any} size={22} color="#fff" />
+            <FontAwesome name="qrcode" size={22} color="#fff" />
           </TouchableOpacity>
         </View>
 

@@ -7,6 +7,7 @@ import Animated, { FadeInUp } from 'react-native-reanimated';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useAuth } from '../../contexts/AuthContext';
 import { SectionHeader } from '../common/SectionHeader';
+import { canAccessScreen } from '../../config/roles';
 
 export const ShortcutsSection = () => {
     const { theme } = useTheme();
@@ -14,7 +15,7 @@ export const ShortcutsSection = () => {
     const { user } = useAuth();
     const navigation = useNavigation<any>();
 
-    const canScan = user?.role === 'admin' || user?.role === 'receptionist';
+    const canScan = canAccessScreen(user?.role, 'QrScan');
 
     const comingSoon = (title: string) => Alert.alert(title, t('common.coming_soon'));
 
