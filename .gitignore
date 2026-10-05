@@ -67,3 +67,5 @@ web-build/
 .agents/
 .claude/
 skills-lock.json
+
+ios/
