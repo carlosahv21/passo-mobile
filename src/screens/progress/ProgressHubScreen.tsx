@@ -175,7 +175,8 @@ export const ProgressHubScreen = () => {
                                 {nextClass.title}
                             </Text>
                             <Text style={[styles.nextClassSub, { color: theme.colors.textSecondary }]} numberOfLines={1}>
-                                {nextClass.dayName}, {nextClass.rawHour} · {nextClass.teacher.name}
+                                {nextClass.dayName}, {nextClass.rawHour}
+                                {nextClass.teacher?.name ? ` · ${nextClass.teacher.name}` : ''}
                             </Text>
                         </>
                     ) : (

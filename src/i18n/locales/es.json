@@ -81,7 +81,11 @@
             "attendance": "Asistencia",
             "profile": "Perfil",
             "agenda": "Agenda",
-            "progress": "Progreso"
+            "progress": "Progreso",
+            "classes": "Clases",
+            "students": "Alumnos",
+            "academy": "Academia",
+            "more": "Más"
         },
         "attendance": {
             "title": "Control de Asistencia",

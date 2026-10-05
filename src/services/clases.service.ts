@@ -108,13 +108,18 @@ export const classService = {
 
 export interface NextClassData {
     title: string;
+    level: string | null;
+    // null si la clase no tiene profesor asignado.
     teacher: {
         name: string;
-    };
-    location: string;
+    } | null;
+    // El modelo de clases no guarda sala/ubicación: el backend devuelve null en
+    // vez de un valor inventado, así que la UI debe omitir la línea.
+    location: string | null;
     startTime: string;
     dayName: string;
     rawHour: string;
+    isToday: boolean;
 }
 
 export interface NextClassResponse {

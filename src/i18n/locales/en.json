@@ -81,7 +81,11 @@
             "attendance": "Attendance",
             "profile": "Profile",
             "agenda": "Schedule",
-            "progress": "Progress"
+            "progress": "Progress",
+            "classes": "Classes",
+            "students": "Students",
+            "academy": "Academy",
+            "more": "More"
         },
         "attendance": {
             "title": "Attendance Control",

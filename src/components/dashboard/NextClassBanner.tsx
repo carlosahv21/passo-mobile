@@ -4,16 +4,10 @@ import { View, Text, StyleSheet } from 'react-native';
 import { FontAwesome } from '@expo/vector-icons';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useTheme } from '../../contexts/ThemeContext';
+import { NextClassData } from '../../services/clases.service';
 
 interface NextClassProps {
-    nextClass?: {
-        title: string;
-        teacher: { name: string };
-        location: string;
-        startTime: string;
-        dayName: string;
-        rawHour: string;
-    } | null;
+    nextClass?: NextClassData | null;
 }
 
 export const NextClassBanner = ({ nextClass }: NextClassProps) => {
@@ -42,12 +36,24 @@ export const NextClassBanner = ({ nextClass }: NextClassProps) => {
                     <Text style={[styles.timeText, { color: theme.colors.textSecondary }]}>
                         {nextClass.dayName}, {nextClass.rawHour}
                     </Text>
-                    <View style={styles.detailItem}>
-                        <FontAwesome name="map-marker" size={16} color={theme.colors.textSecondary} />
-                        <Text style={[styles.detailText, { color: theme.colors.textSecondary }]}>
-                            {nextClass.location}
-                        </Text>
-                    </View>
+                    {/* Ubicación solo si el backend la expone (hoy el modelo de
+                        clases no la tiene y llega null); el profesor sí es real. */}
+                    {nextClass.location && (
+                        <View style={styles.detailItem}>
+                            <FontAwesome name="map-marker" size={16} color={theme.colors.textSecondary} />
+                            <Text style={[styles.detailText, { color: theme.colors.textSecondary }]}>
+                                {nextClass.location}
+                            </Text>
+                        </View>
+                    )}
+                    {nextClass.teacher?.name && (
+                        <View style={styles.detailItem}>
+                            <FontAwesome name="user" size={16} color={theme.colors.textSecondary} />
+                            <Text style={[styles.detailText, { color: theme.colors.textSecondary }]}>
+                                {nextClass.teacher.name}
+                            </Text>
+                        </View>
+                    )}
                 </>
             ) : (
                 <Text style={[styles.timeText, { color: theme.colors.textSecondary }]}>

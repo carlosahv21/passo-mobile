@@ -1,58 +1,59 @@
 import React, { useState } from 'react';
-import { View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 // Componentes UI & Layout
 import { ScreenContainer } from '../../components/common/ScreenContainer';
 import { DashboardHeader } from '../../components/dashboard/DashboardHeader';
 import { NextClassBanner } from '../../components/dashboard/NextClassBanner';
-import { AttentionSection } from '../../components/dashboard/AttentionSection';
-import { StatsSection } from '../../components/common/StatsSection';
-import { ShortcutsSection } from '../../components/dashboard/ShortcutsSection';
-import { RevenueCard } from '../../components/dashboard/RevenueCard';
-import { PlanInfoCard } from '../../components/student/PlanInfoCard';
-import { NoPlanCard } from '../../components/student/NoPlanCard';
+import { StudentHome } from '../../components/dashboard/StudentHome';
+import { TeacherHome } from '../../components/dashboard/TeacherHome';
+import { AdminHome } from '../../components/dashboard/AdminHome';
+import { ReceptionistHome } from '../../components/dashboard/ReceptionistHome';
 
 // Hooks
 import { useDashboardData } from '../../hooks/useDashboardData';
 import { useAuth } from '../../contexts/AuthContext';
 
+/**
+ * Home role-aware. La estructura común (header + próxima clase) se comparte y
+ * cada rol aporta solo su contenido, para no duplicar la pantalla entera.
+ * La próxima clase ya viene resuelta por rol desde el backend.
+ */
 export const DashboardScreen = () => {
     const { user } = useAuth();
     const navigation = useNavigation<any>();
 
-    const {
-        kpis,
-        revenue,
-        usersAtRisk,
-        nextClass,
-        refreshing,
-        onRefresh,
-        isStudent
-    } = useDashboardData();
+    const { kpis, revenue, usersAtRisk, nextClass, refreshing, onRefresh } = useDashboardData();
 
-    const [attentionSectionY, setAttentionSectionY] = useState(0);
+    const [, setAttentionSectionY] = useState(0);
 
-    const formatDate = (dateString?: string) => {
-        if (!dateString) return 'N/A';
-        return new Date(dateString).toLocaleDateString('es-ES', {
-            day: '2-digit',
-            month: 'short',
-            year: 'numeric'
-        });
-    };
+    const role = user?.role;
 
-    const formatCurrency = (amount?: string | number) => {
-        if (amount === undefined) return '$0.00';
-        const num = typeof amount === 'string' ? parseFloat(amount) : amount;
-        return `$${num.toFixed(2)}`;
+    const renderRoleContent = () => {
+        switch (role) {
+            case 'student':
+                return <StudentHome />;
+            case 'teacher':
+                return <TeacherHome />;
+            case 'receptionist':
+                return <ReceptionistHome />;
+            case 'admin':
+                return (
+                    <AdminHome
+                        kpis={kpis}
+                        revenue={revenue}
+                        usersAtRisk={usersAtRisk}
+                        onAttentionLayout={setAttentionSectionY}
+                    />
+                );
+            default:
+                // Rol desconocido: header + próxima clase, sin inventar contenido.
+                return null;
+        }
     };
 
     return (
-        <ScreenContainer
-            refreshing={refreshing}
-            onRefresh={onRefresh}
-        >
+        <ScreenContainer refreshing={refreshing} onRefresh={onRefresh}>
             <DashboardHeader
                 onSearchPress={() => navigation.navigate('GlobalSearch')}
                 onNotificationsPress={() => navigation.navigate('Notifications')}
@@ -60,33 +61,7 @@ export const DashboardScreen = () => {
 
             <NextClassBanner nextClass={nextClass} />
 
-            {isStudent ? (
-                !user?.plan ? (
-                    <NoPlanCard />
-                ) : (
-                    <PlanInfoCard
-                        planName={user.plan.name}
-                        description={user.plan.description}
-                        price={formatCurrency(user.plan.price)}
-                        status={user.plan.status.toUpperCase() as any}
-                        usedClasses={user.plan.classes_used}
-                        totalClasses={user.plan.max_classes}
-                        startDate={formatDate(user.plan.start_date)}
-                        endDate={formatDate(user.plan.end_date)}
-                    />
-                )
-            ) : (
-                <>
-                    {revenue && <RevenueCard {...revenue} />}
-                    <StatsSection stats={kpis} />
-                    <ShortcutsSection />
-                    <View onLayout={(event) => setAttentionSectionY(event.nativeEvent.layout.y)}>
-                        <AttentionSection
-                            users={usersAtRisk}
-                        />
-                    </View>
-                </>
-            )}
+            {renderRoleContent()}
         </ScreenContainer>
     );
 };

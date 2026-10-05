@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import Animated, {
     useSharedValue,
@@ -40,17 +41,25 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
 
     const firstName = user?.name?.split(' ')[0] || 'User';
 
+    // El subtítulo responde a la pregunta que cada rol trae a Home. El copy
+    // genérico anterior ("tu próxima clase te espera") solo servía al alumno.
+    const SUBTITLE_BY_ROLE: Record<string, string> = {
+        student: 'dashboard.subtitle_student',
+        teacher: 'dashboard.subtitle_teacher',
+        admin: 'dashboard.subtitle_admin',
+        receptionist: 'dashboard.subtitle_receptionist',
+    };
+    const roleSubtitle = t(SUBTITLE_BY_ROLE[user?.role ?? ''] ?? 'dashboard.subtitle_student');
+
     return (
         <Animated.View style={[styles.headerContainer, animatedStyle]}>
             <View style={styles.leftSection}>
                 <Text style={[styles.greetingText, { color: theme.colors.textPrimary }]}>
-                    {t('dashboard.greeting', { name: firstName })} 👋
+                    {t('dashboard.greeting', { name: firstName })}{' '}
+                    <Ionicons name="hand-left" size={22} color={theme.colors.primary} />
                 </Text>
                 <Text style={[styles.subtitleText, { color: theme.colors.textSecondary }]}>
-                    {t('dashboard.subtitle')}
-                </Text>
-                <Text style={[styles.accentText, { color: theme.colors.primary }]}>
-                    {t('dashboard.next_awaits')}
+                    {roleSubtitle}
                 </Text>
             </View>
 

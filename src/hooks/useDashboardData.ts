@@ -19,11 +19,14 @@ export const useDashboardData = () => {
     const [refreshing, setRefreshing] = useState(false);
 
     const isStudent = user?.role === 'student';
+    // Los KPIs de academia (ingresos, pagos pendientes, alumnos en riesgo) son
+    // del admin: profesor y recepción no los muestran, así que no se piden.
+    const needsKpis = user?.role === 'admin';
 
 
     const loadDashboardData = useCallback(async () => {
         try {
-            if (isStudent) {
+            if (!needsKpis) {
                 const [nextClassRes] = await Promise.all([
                     classService.getNextClass()
                 ]);
@@ -45,7 +48,7 @@ export const useDashboardData = () => {
             setLoading(false);
             setRefreshing(false);
         }
-    }, [isStudent]);
+    }, [needsKpis]);
 
     useEffect(() => {
         loadDashboardData();
