@@ -43,11 +43,13 @@ export const authService = {
     },
 
     /**
-     * Logout user (if backend requires logout endpoint)
+     * Avisa al backend del cierre de sesión para que este dispositivo deje de
+     * recibir los push de la cuenta (ECS-236). Nunca falla: si no hay red, el
+     * cierre de sesión local sigue igual. Timeout corto para no trabar la salida.
      */
-    async logout(): Promise<void> {
+    async logout(pushToken?: string | null): Promise<void> {
         try {
-            await api.post('/auth/logout');
+            await api.post('/auth/logout', pushToken ? { pushToken } : {}, { timeout: 5000 });
         } catch (error) {
             console.error('Logout error:', error);
         }
