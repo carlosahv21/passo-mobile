@@ -155,6 +155,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
 
     const logout = async () => {
+        // Antes de borrar el token de sesión: el backend da de baja el push
+        // token de este dispositivo (clearAuth también lo borra del storage).
+        const pushToken = await storage.getPushToken();
+        await authService.logout(pushToken);
         await storage.clearAuth();
         setUser(null);
         setAcademy(null);
